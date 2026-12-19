@@ -61,23 +61,23 @@ vim.keymap.set("n", "<A-Down>", "<Cmd>execute 'move .+' . v:count1<CR>==", {
 	desc = "Move line down",
 })
 
-vim.keymap.set("n", "<leader>e", function()
-	if vim.bo.filetype == "neo-tree" then
-		vim.cmd("Neotree close")
-	else
-		vim.cmd("Neotree filesystem reveal left")
-	end
-end, { desc = "Toggle File Explorer" })
+-- vim.keymap.set("n", "<leader>e", function()
+-- 	if vim.bo.filetype == "neo-tree" then
+-- 		vim.cmd("Neotree close")
+-- 	else
+-- 		vim.cmd("Neotree filesystem reveal left")
+-- 	end
+-- end, { desc = "Toggle File Explorer" })
 
 -- For explorer setup
 
--- vim.keymap.set("n", "<leader>e", function()
--- 	if vim.bo.filetype == "netrw" then
--- 		vim.cmd("Rex")
--- 	else
--- 		vim.cmd("Explore")
--- 	end
--- end, { desc = "Toggle Explorer" })
+vim.keymap.set("n", "<leader>e", function()
+	if vim.bo.filetype == "netrw" then
+		vim.cmd("Rex")
+	else
+		vim.cmd("Explore")
+	end
+end, { desc = "Toggle Explorer" })
 
 vim.keymap.set({ "n", "x", "o" }, "<C-Space>", function()
 	require("flash").treesitter()

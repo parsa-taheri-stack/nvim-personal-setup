@@ -4,6 +4,14 @@ A minimal, modern, fully custom Neovim setup built from scratch using Lua. No pr
 
 > Built for developers who want full control over their editor.
 
+# Neovim Configuration
+
+<p align="center">
+  <img src="./screenshot.png" alt="Neovim Configuration Screenshot" width="100%">
+</p>
+
+A minimal, modern, fully custom Neovim setup built from scratch using Lua.
+
 ## ✨ Features
 
 - **Native Plugin Management** — Uses Neovim's built-in `vim.pack`.
