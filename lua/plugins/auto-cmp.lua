@@ -63,9 +63,9 @@ require("blink.cmp").setup({
 	keymap = {
 		preset = "default",
 		["<C-space>"] = { "show" },
-		["<Down>"] = { "select_next", "fallback" },
-		["<Up>"] = { "select_prev", "fallback" },
-		["<CR>"] = { "accept", "fallback" },
+		["<Tab>"] = { "select_next", "fallback" },
+		["<S-Tab>"] = { "select_prev", "fallback" },
+		["<Return>"] = { "accept", "fallback" },
 	},
 })
 

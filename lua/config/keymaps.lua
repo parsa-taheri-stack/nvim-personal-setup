@@ -53,12 +53,18 @@ vim.keymap.set("n", "<leader>we", "<C-w>=", { desc = "Equalize window sizes" })
 vim.keymap.set("n", "<leader><Space>", "<cmd>lua FzfLua.files()<cr>")
 vim.keymap.set("n", "<leader>/", "<cmd>lua FzfLua.live_grep()<cr>")
 
-vim.keymap.set("n", "<A-Up>", "<Cmd>execute 'move .-' . (v:count1 + 1)<CR>==", {
-	desc = "Move line up",
-})
+-- vim.keymap.set("n", "<A-Up>", "<Cmd>execute 'move .-' . (v:count1 + 1)<CR>==", {
+-- 	desc = "Move line up",
+-- })
+--
+-- vim.keymap.set("n", "<A-Down>", "<Cmd>execute 'move .+' . v:count1<CR>==", {
+-- 	desc = "Move line down",
+-- })
+vim.keymap.set("x", "<A-Up>", ":move '<-2<CR>gv=gv", { desc = "Move selection up" })
+vim.keymap.set("x", "<A-Down>", ":move '>+1<CR>gv=gv", { desc = "Move selection down" })
 
-vim.keymap.set("n", "<A-Down>", "<Cmd>execute 'move .+' . v:count1<CR>==", {
-	desc = "Move line down",
+vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<cr>", {
+	desc = "Toggle Neo-tree",
 })
 
 -- vim.keymap.set("n", "<leader>e", function()
@@ -71,13 +77,13 @@ vim.keymap.set("n", "<A-Down>", "<Cmd>execute 'move .+' . v:count1<CR>==", {
 
 -- For explorer setup
 
-vim.keymap.set("n", "<leader>e", function()
-	if vim.bo.filetype == "netrw" then
-		vim.cmd("Rex")
-	else
-		vim.cmd("Explore")
-	end
-end, { desc = "Toggle Explorer" })
+-- vim.keymap.set("n", "<leader>e", function()
+-- 	if vim.bo.filetype == "netrw" then
+-- 		vim.cmd("Rex")
+-- 	else
+-- 		vim.cmd("Explore")
+-- 	end
+-- end, { desc = "Toggle Explorer" })
 
 vim.keymap.set({ "n", "x", "o" }, "<C-Space>", function()
 	require("flash").treesitter()
@@ -89,7 +95,7 @@ map("n", "<S-Right>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
 map("n", "<S-Left>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Previous Buffer" })
 
 map("n", "<leader>bp", "<cmd>BufferLineTogglePin<cr>", { desc = "Pin Buffer" })
-map("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Close Buffer" })
+map("n", "<leader>bd", "<cmd>bdelete!<cr>", { desc = "Close Buffer" })
 map("n", "<leader>bo", "<cmd>BufferLineCloseOthers<cr>", { desc = "Close Other Buffers" })
 
 vim.keymap.set({ "n", "i", "v" }, "<C-s>", function()

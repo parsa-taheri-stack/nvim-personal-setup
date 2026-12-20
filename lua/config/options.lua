@@ -47,4 +47,4 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.opt.formatoptions:remove({ "r", "o" })
 vim.opt.clipboard = "unnamedplus"
 
-vim.cmd.colorscheme("tokyonight")
+vim.cmd.colorscheme("aether")
